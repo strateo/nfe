@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Strateo NF-e</title>
+  <rect width="512" height="512" rx="96" fill="#104A58"/>
+  <path d="M152 104h144l64 64v256H152z" fill="none" stroke="#F5F2E9" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M296 104v64h64M200 216h112M200 256h72" fill="none" stroke="#F5F2E9" stroke-width="12" stroke-linecap="square" stroke-linejoin="round"/>
+  <path d="m216 328 40-24 40 24v44l-40 24-40-24zM216 328l40 24 40-24M256 352v44" fill="none" stroke="#9DB5B2" stroke-width="10" stroke-linejoin="round"/>
+</svg>
