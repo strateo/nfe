@@ -18,7 +18,7 @@
   <strong>Português (Brasil)</strong> · <a href="README.en-US.md">English (US)</a>
 </p>
 
-Biblioteca independente, em desenvolvimento. Requer Python 3.11 ou superior e usa a biblioteca padrão do Python. O catálogo cobre os dois modelos nos 26 estados e no Distrito Federal em produção e homologação.
+O pacote `strateo-nfe` reúne NF-e (modelo 55) e NFC-e (modelo 65) em uma biblioteca Python. O catálogo cobre os dois modelos nos 26 estados e no Distrito Federal, em produção e homologação. A biblioteca está em desenvolvimento e usa a biblioteca padrão do Python 3.11 ou superior.
 
 ## Recursos
 
@@ -29,7 +29,7 @@ Biblioteca independente, em desenvolvimento. Requer Python 3.11 ou superior e us
 
 ## Início rápido
 
-Clone o repositório e instale a biblioteca em um ambiente virtual:
+Clone o repositório e instale a biblioteca em um ambiente virtual.
 
 ```sh
 git clone https://github.com/strateo/nfe.git
@@ -59,19 +59,25 @@ response = client.status()
 print(response.code, response.reason)
 ```
 
-Use `client.protocol(chave)` para consultar o protocolo de uma NF-e ou NFC-e pela chave. O retorno inclui o código da SEFAZ, o motivo e a resposta SOAP original. Erros de transporte ou de protocolo geram `SefazError`.
+Selecione `Model.NFE` para NF-e ou `Model.NFCE` para NFC-e. Use `client.protocol(chave)` com uma chave da UF e do modelo selecionados. O retorno inclui o código da SEFAZ, o motivo e a resposta SOAP original. Erros de transporte ou de protocolo geram `SefazError`.
 
-Para NFC-e, selecione `Model.NFCE`. Se você usava `strateo-nfce`, instale `strateo-nfe` e atualize os imports de `strateo_nfce` para `strateo_nfe`, inclusive `strateo_nfe.qr`.
+### QR Code da NFC-e
+
+`strateo_nfe.qr.online_qr_url` monta a URL para emissão normal. Informe a URL de consulta e a versão aceitas pela UF no ambiente escolhido. A versão 2 usa o ID do CSC e o CSC. A versão 3 usa a chave, a versão e o ambiente.
+
+### Migração do pacote NFC-e
+
+O repositório separado de NFC-e foi encerrado. Substitua a dependência `strateo-nfce` por `strateo-nfe`, atualize os imports de `strateo_nfce` para `strateo_nfe` e use `Model.NFCE` nas consultas.
 
 ## Homologação na SEFAZ
 
-A cobertura dos endpoints foi verificada em testes locais. A aceitação pela SEFAZ ainda não foi comprovada com um emitente credenciado. A biblioteca implementa consultas; emissão, processamento de recibo, eventos, inutilização e geração de DANFE ainda precisam ser implementados e homologados.
+Os testes locais verificam as rotas e os contratos de consulta. A homologação com um emitente credenciado ainda está pendente. Emissão, processamento de recibos, eventos, inutilização e geração de DANFE ainda precisam de implementação e homologação.
 
 ### Cobertura por UF
 
-✅ Consultas de status e protocolo com endpoints de produção e homologação.
+✅ indica suporte às consultas de status e protocolo em produção e homologação. A sigla ao lado identifica a autorizadora.
 
-| UF | Estado ou DF | ✅ Autorizadora | ✅ NFC-e |
+| UF | Estado ou DF | NF-e (55) | NFC-e (65) |
 | --- | --- | --- | --- |
 | AC | Acre | ✅ SVRS | ✅ SVRS |
 | AL | Alagoas | ✅ SVRS | ✅ SVRS |
