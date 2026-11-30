@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "strateo-nfe"
 version = "0.1.0.dev0"
-description = "NF-e route catalog and SEFAZ client"
+description = "NF-e and NFC-e route catalog and SEFAZ client"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
