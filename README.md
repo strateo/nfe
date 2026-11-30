@@ -63,6 +63,40 @@ Use `client.protocol(chave)` para consultar o protocolo de uma NF-e pela chave. 
 
 A cobertura dos endpoints foi verificada em testes locais. A aceitação pela SEFAZ ainda não foi comprovada com um emitente credenciado. A biblioteca implementa consultas; emissão, processamento de recibo, eventos, inutilização e geração de DANFE ainda precisam ser implementados e homologados.
 
+### Cobertura por UF
+
+✅ Consultas de status e protocolo com endpoints de produção e homologação.
+
+| UF | Estado ou DF | Autorizadora | Diagnóstico |
+| --- | --- | --- | --- |
+| AC | Acre | SVRS | ✅ |
+| AL | Alagoas | SVRS | ✅ |
+| AM | Amazonas | AM | ✅ |
+| AP | Amapá | SVRS | ✅ |
+| BA | Bahia | BA | ✅ |
+| CE | Ceará | SVRS | ✅ |
+| DF | Distrito Federal | SVRS | ✅ |
+| ES | Espírito Santo | SVRS | ✅ |
+| GO | Goiás | GO | ✅ |
+| MA | Maranhão | SVAN | ✅ |
+| MG | Minas Gerais | MG | ✅ |
+| MS | Mato Grosso do Sul | MS | ✅ |
+| MT | Mato Grosso | MT | ✅ |
+| PA | Pará | SVRS | ✅ |
+| PB | Paraíba | SVRS | ✅ |
+| PE | Pernambuco | PE | ✅ |
+| PI | Piauí | SVRS | ✅ |
+| PR | Paraná | PR | ✅ |
+| RJ | Rio de Janeiro | SVRS | ✅ |
+| RN | Rio Grande do Norte | SVRS | ✅ |
+| RO | Rondônia | SVRS | ✅ |
+| RR | Roraima | SVRS | ✅ |
+| RS | Rio Grande do Sul | RS | ✅ |
+| SC | Santa Catarina | SVRS | ✅ |
+| SE | Sergipe | SVRS | ✅ |
+| SP | São Paulo | SP | ✅ |
+| TO | Tocantins | SVRS | ✅ |
+
 ## Desenvolvimento
 
 ### Testes locais

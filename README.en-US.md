@@ -63,6 +63,40 @@ Use `client.protocol(access_key)` to query a NF-e protocol by its access key. Th
 
 Endpoint coverage has been checked locally. Acceptance by SEFAZ with a credentialed issuer remains unverified. The library implements queries; authorization, receipt handling, events, number voiding and DANFE generation still need implementation and homologation.
 
+### Coverage by state
+
+✅ Status and protocol queries with endpoints for both production and homologation.
+
+| UF | State or district | Authorizer | Diagnostics |
+| --- | --- | --- | --- |
+| AC | Acre | SVRS | ✅ |
+| AL | Alagoas | SVRS | ✅ |
+| AM | Amazonas | AM | ✅ |
+| AP | Amapá | SVRS | ✅ |
+| BA | Bahia | BA | ✅ |
+| CE | Ceará | SVRS | ✅ |
+| DF | Federal District | SVRS | ✅ |
+| ES | Espírito Santo | SVRS | ✅ |
+| GO | Goiás | GO | ✅ |
+| MA | Maranhão | SVAN | ✅ |
+| MG | Minas Gerais | MG | ✅ |
+| MS | Mato Grosso do Sul | MS | ✅ |
+| MT | Mato Grosso | MT | ✅ |
+| PA | Pará | SVRS | ✅ |
+| PB | Paraíba | SVRS | ✅ |
+| PE | Pernambuco | PE | ✅ |
+| PI | Piauí | SVRS | ✅ |
+| PR | Paraná | PR | ✅ |
+| RJ | Rio de Janeiro | SVRS | ✅ |
+| RN | Rio Grande do Norte | SVRS | ✅ |
+| RO | Rondônia | SVRS | ✅ |
+| RR | Roraima | SVRS | ✅ |
+| RS | Rio Grande do Sul | RS | ✅ |
+| SC | Santa Catarina | SVRS | ✅ |
+| SE | Sergipe | SVRS | ✅ |
+| SP | São Paulo | SP | ✅ |
+| TO | Tocantins | SVRS | ✅ |
+
 ## Development
 
 ### Local tests
