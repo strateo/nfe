@@ -11,6 +11,7 @@ from typing import Mapping
 
 class Model(IntEnum):
     NFE = 55
+    NFCE = 65
 
 
 class Environment(IntEnum):
@@ -35,6 +36,7 @@ UF_CODES = MappingProxyType({
     "MT": "51", "GO": "52", "DF": "53",
 })
 _NFE_DIRECT = frozenset("AM BA GO MG MS MT PE PR RS SP".split())
+_NFCE_DIRECT = frozenset("AM GO MG MS MT PR RS SP".split())
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,9 @@ def route(uf: str, model: Model, environment: Environment) -> Route:
     if uf not in UF_CODES:
         raise ValueError("unknown issuing UF")
     model, environment = Model(model), Environment(environment)
-    authority = uf if uf in _NFE_DIRECT else "SVAN" if uf == "MA" else "SVRS"
+    if model == Model.NFE:
+        authority = uf if uf in _NFE_DIRECT else "SVAN" if uf == "MA" else "SVRS"
+    else:
+        authority = uf if uf in _NFCE_DIRECT else "SVRS"
     endpoints, source = _endpoint_catalog()[model, environment, authority]
     return Route(uf, model, environment, authority, endpoints, source)

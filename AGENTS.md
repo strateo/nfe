@@ -1,6 +1,6 @@
 # Strateo NF-e
 
-Own the reusable NF-e (55) SEFAZ protocol. Keep deployment,
+Own the reusable NF-e (55) and NFC-e (65) SEFAZ protocol. Keep deployment,
 issuer credentials, storage and application policy in the private service.
 Use current official sources and record provenance for every authority route.
 Report catalog coverage, offline contracts and SEFAZ homologation separately.

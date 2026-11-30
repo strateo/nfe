@@ -2,7 +2,7 @@ from datetime import date
 import ssl
 import unittest
 from unittest.mock import patch
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlparse
 from xml.etree import ElementTree as ET
 
 from strateo_nfe import Environment, Model, SefazClient, Service, route
@@ -32,15 +32,18 @@ class CatalogTest(unittest.TestCase):
                             self.assertEqual(parsed.scheme, "https")
                             self.assertIsNotNone(parsed.hostname)
                         checked.add((uf, model, env))
-        self.assertEqual(len(checked), 54)
+        self.assertEqual(len(checked), 108)
 
     def test_model_specific_jurisdictions(self):
-        env = Environment.HOMOLOGATION
-        for uf, authority in (("MA", "SVAN"), ("BA", "BA"), ("PE", "PE"),
-                              ("MG", "MG"), ("RS", "RS"), ("SC", "SVRS")):
-            self.assertEqual(route(uf, Model.NFE, env).authority, authority)
-        with self.assertRaises(ValueError):
-            route("MA", 65, env)
+        for env in Environment:
+            for uf, nfe, nfce in (
+                ('MA', 'SVAN', 'SVRS'), ('BA', 'BA', 'SVRS'), ('PE', 'PE', 'SVRS'),
+                ('MG', 'MG', 'MG'), ('RS', 'RS', 'RS'), ('SC', 'SVRS', 'SVRS'),
+            ):
+                self.assertEqual(route(uf, Model.NFE, env).authority, nfe)
+                self.assertEqual(route(uf, Model.NFCE, env).authority, nfce)
+        mg_status = route('MG', Model.NFCE, Environment.HOMOLOGATION).endpoints[Service.STATUS]
+        self.assertEqual(urlparse(mg_status).hostname, 'hnfce.fazenda.mg.gov.br')
 
     def test_receita_reference_vector(self):
         self.assertTrue(valid_cnpj("12ABC34501DE35"))

@@ -23,7 +23,7 @@ def valid_cnpj(value: str) -> bool:
 def validate_access_key(value: str, uf: str, model: Model) -> None:
     """Check key shape, check digit, issuing UF and document model."""
     if not re.fullmatch(r"[0-9]{6}[A-Z0-9]{12}[0-9]{26}", value):
-        raise ValueError("expected a 44-character NF-e access key")
+        raise ValueError("expected a 44-character NF-e or NFC-e access key")
     if value[:2] != UF_CODES.get(uf) or value[20:22] != str(int(Model(model))):
         raise ValueError("access key belongs to a different UF or model")
     if value[-1] != _mod11(value[:-1]):

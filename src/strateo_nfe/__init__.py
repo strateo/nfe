@@ -1,4 +1,4 @@
-"""SEFAZ protocol tools for model 55."""
+"""SEFAZ protocol tools for NF-e and NFC-e."""
 
 from .catalog import Environment, Model, Service, route
 from .client import SefazClient
